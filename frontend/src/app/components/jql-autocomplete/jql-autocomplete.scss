@@ -1,0 +1,311 @@
+.jql-autocomplete-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eef2ff 0%, #faf5ff 50%, #fdf2f8 100%);
+  padding: 2rem;
+}
+
+.header-card {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  border: 1px solid #e0e7ff;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  .icon-wrapper {
+    width: 3rem;
+    height: 3rem;
+    background: linear-gradient(135deg, #6366f1 0%, #9333ea 100%);
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .icon {
+      font-size: 1.5rem;
+    }
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #6366f1 0%, #9333ea 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0;
+  }
+
+  .subtitle {
+    color: #6b7280;
+    font-size: 0.875rem;
+    margin: 0;
+  }
+}
+
+.sample-queries {
+  margin-bottom: 1.5rem;
+
+  .label {
+    font-size: 0.875rem;
+    color: #6b7280;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .sample-chip {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: #eef2ff;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-family: monospace;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+    color: #6366f1;
+
+    &:hover {
+      background: #ddd6fe;
+    }
+  }
+}
+
+.query-input-wrapper {
+  position: relative;
+  margin-bottom: 1rem;
+
+  .query-input {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid #c7d2fe;
+    border-radius: 0.75rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.875rem;
+    resize: none;
+    transition: all 0.2s;
+    outline: none;
+
+    &:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+    }
+  }
+
+  .suggestions-dropdown {
+    position: absolute;
+    z-index: 10;
+    width: 100%;
+    margin-top: 0.5rem;
+    background: white;
+    border: 2px solid #c7d2fe;
+    border-radius: 0.75rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    max-height: 16rem;
+    overflow-y: auto;
+  }
+
+  .suggestion-item {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    border-bottom: 1px solid #f3f4f6;
+    transition: all 0.2s;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover, &.selected {
+      background: #eef2ff;
+      border-left: 4px solid #6366f1;
+      padding-left: calc(1rem - 4px);
+    }
+
+    .suggestion-content {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+
+      .suggestion-icon {
+        font-size: 1.5rem;
+      }
+
+      .suggestion-details {
+        flex: 1;
+
+        .suggestion-text-wrapper {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          margin-bottom: 0.25rem;
+
+          .suggestion-text {
+            font-family: monospace;
+            font-weight: 600;
+            color: #1f2937;
+          }
+
+          .suggestion-type {
+            font-size: 0.75rem;
+            padding: 0.125rem 0.5rem;
+            background: #f3f4f6;
+            border-radius: 9999px;
+            color: #6b7280;
+          }
+        }
+
+        .suggestion-description {
+          font-size: 0.75rem;
+          color: #9ca3af;
+          margin: 0;
+        }
+      }
+
+      .check-icon {
+        color: #6366f1;
+        font-size: 1rem;
+      }
+    }
+  }
+
+  .suggestions-hint {
+    padding: 0.5rem 1rem;
+    background: #eef2ff;
+    font-size: 0.75rem;
+    color: #6366f1;
+    border-top: 2px solid #c7d2fe;
+
+    .hint-icon {
+      margin-right: 0.25rem;
+    }
+  }
+
+  .helper-text {
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: #9ca3af;
+
+    .shortcut {
+      font-family: monospace;
+      background: #f3f4f6;
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.25rem;
+    }
+  }
+}
+
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+
+  .btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &.btn-secondary {
+      background: #f3f4f6;
+      color: #374151;
+
+      &:hover {
+        background: #e5e7eb;
+      }
+    }
+
+    &.btn-primary {
+      background: linear-gradient(135deg, #6366f1 0%, #9333ea 100%);
+      color: white;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+
+      &:hover:not(:disabled) {
+        box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+        transform: translateY(-1px);
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+
+    .btn-icon {
+      font-size: 1.25rem;
+    }
+  }
+}
+
+.legend-card {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  border: 1px solid #e0e7ff;
+
+  .legend-title {
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.125rem;
+
+    span {
+      font-size: 1.25rem;
+    }
+  }
+
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+
+    .legend-item {
+      text-align: center;
+      padding: 1rem;
+      border-radius: 0.5rem;
+
+      &.blue { background: #eff6ff; }
+      &.purple { background: #faf5ff; }
+      &.pink { background: #fdf2f8; }
+      &.indigo { background: #eef2ff; }
+
+      .legend-icon {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .legend-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 0.25rem;
+      }
+
+      .legend-example {
+        font-size: 0.75rem;
+        color: #6b7280;
+      }
+    }
+  }
+}

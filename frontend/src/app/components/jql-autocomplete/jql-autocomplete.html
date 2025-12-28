@@ -1,0 +1,123 @@
+<div class="jql-autocomplete-container">
+  <div class="max-w-4xl mx-auto">
+    <!-- Header -->
+    <div class="header-card">
+      <div class="header-content">
+        <div class="icon-wrapper">
+          <span class="icon">⚡</span>
+        </div>
+        <div>
+          <h1>Smart JQL Editor</h1>
+          <p class="subtitle">Type to get intelligent suggestions</p>
+        </div>
+      </div>
+
+      <!-- Sample Queries -->
+      <div class="sample-queries">
+        <p class="label">Quick start:</p>
+        <button 
+          *ngFor="let sample of sampleQueries"
+          class="sample-chip"
+          (click)="applySampleQuery(sample)">
+          {{ sample }}
+        </button>
+      </div>
+
+      <!-- Query Input with Autocomplete -->
+      <div class="query-input-wrapper">
+        <textarea
+          #queryInput
+          [(ngModel)]="query"
+          (input)="onInputChange($event)"
+          (click)="onCursorChange($event)"
+          (keyup)="onCursorChange($event)"
+          (focus)="onFocus()"
+          (blur)="onBlur()"
+          placeholder='Start typing: status = "open"'
+          class="query-input"
+          rows="4"></textarea>
+        
+        <!-- Suggestions Dropdown -->
+        <div 
+          *ngIf="showSuggestions && suggestions.length > 0"
+          class="suggestions-dropdown">
+          <div
+            *ngFor="let suggestion of suggestions; let i = index"
+            class="suggestion-item"
+            [class.selected]="i === selectedIndex"
+            (mousedown)="insertSuggestion(suggestion)">
+            <div class="suggestion-content">
+              <span class="suggestion-icon">{{ suggestion.icon }}</span>
+              <div class="suggestion-details">
+                <div class="suggestion-text-wrapper">
+                  <code class="suggestion-text">{{ suggestion.text }}</code>
+                  <span class="suggestion-type">{{ suggestion.type }}</span>
+                </div>
+                <p class="suggestion-description">{{ suggestion.description }}</p>
+              </div>
+              <span *ngIf="i === selectedIndex" class="check-icon">✓</span>
+            </div>
+          </div>
+          
+          <!-- Hint -->
+          <div class="suggestions-hint">
+            <span class="hint-icon">💡</span> 
+            Use ↑↓ to navigate, Tab/Enter to select, Esc to close
+          </div>
+        </div>
+
+        <!-- Helper text -->
+        <div class="helper-text">
+          <span>💡 Position cursor anywhere in the query for contextual suggestions</span>
+          <span class="shortcut">Ctrl+Enter to run</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button
+          class="btn btn-secondary"
+          (click)="clearQuery()">
+          Clear
+        </button>
+        <button
+          class="btn btn-primary"
+          [disabled]="!query.trim()"
+          (click)="executeQuery()">
+          <span class="btn-icon">🔍</span>
+          Execute Query
+        </button>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend-card">
+      <h3 class="legend-title">
+        <span>📖</span>
+        Quick Reference
+      </h3>
+      <div class="legend-grid">
+        <div class="legend-item blue">
+          <div class="legend-icon">🏷️</div>
+          <div class="legend-label">Fields</div>
+          <div class="legend-example">status, priority...</div>
+        </div>
+        <div class="legend-item purple">
+          <div class="legend-icon">⚡</div>
+          <div class="legend-label">Operators</div>
+          <div class="legend-example">=, !=, ~, IN...</div>
+        </div>
+        <div class="legend-item pink">
+          <div class="legend-icon">💎</div>
+          <div class="legend-label">Values</div>
+          <div class="legend-example">"open", "high"...</div>
+        </div>
+        <div class="legend-item indigo">
+          <div class="legend-icon">🔗</div>
+          <div class="legend-label">Logic</div>
+          <div class="legend-example">AND, OR, NOT</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
